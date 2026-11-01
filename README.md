@@ -52,6 +52,7 @@ This repository serves as both a **learning project** and a **professional portf
 | **Unsupervised Learning** | KMeans Clustering, Elbow Method, Silhouette Score, Adjusted Rand Index |
 | **Dimensionality Reduction** | PCA, Explained Variance, Scree Plots, Reconstruction from Components |
 | **NLP** | Hugging Face Transformers, Sentiment Analysis, Text Generation |
+| **Transformer Internals** | Scaled Dot-Product Attention, Q/K/V Projections, Causal Masking, Multi-Head Attention, Positional Encoding Motivation |
 | **Generative AI** | LLMs, Prompt Engineering, Model Fine-tuning |
 | **Computer Vision** | Object Detection, YOLO, Image Processing, Batch Inference |
 | **Frameworks** | PyTorch, TensorFlow, Keras, scikit-learn |
@@ -90,6 +91,12 @@ This repository serves as both a **learning project** and a **professional portf
 - **Docker** - Containerization and multi-service orchestration
 
 ## 🛠️ Projects & Implementations
+
+### Attention from Scratch — Q/K/V, Scaling, Masking & Multi-Head
+- One numpy-only script and one figure building the core of a Transformer layer by hand on a toy 5-token sequence: Q/K/V projections, `softmax(Q Kᵀ / √d_k) V`, a causal mask and multi-head attention. No training, since the math is the point
+- **Why `√d_k`, measured**: the q·k standard deviation grows as √d_k (2.0 → 8.1 → 22.2 for d_k = 4/64/512). Unscaled, the top softmax weight climbs to 0.96 (almost one-hot, so the gradient vanishes); scaled, it stays at ~0.45
+- **Causal mask** gives exactly 0 weight to future tokens. **Multi-head** reuses the same projections split into per-head slices, and each head attends differently
+- **Permutation test**: shuffling the input only shuffles the output (`np.allclose` → `True`). Attention can't see word order, which is why positional encodings exist
 
 ### Model Evaluation — ROC/AUC, Calibration & Threshold Selection
 - One script and one figure separating the three questions to ask of any classifier: **ranking** (ROC-AUC), **calibration** (is 0.8 really 80%? — calibration curve, Brier, log loss) and **decision** (which threshold). Synthetic 20%-positive data, 60/20/20 train/validation/test split
@@ -369,6 +376,7 @@ This repository serves as both a **learning project** and a **professional portf
 
 ## 💡 Skills Demonstrated
 
+- **Transformer Internals**: Implementing scaled dot-product and multi-head attention from scratch in numpy, causal masking, explaining the √d_k scaling and why positional encodings are needed
 - **Model Evaluation**: Separating ranking from calibration, reliability diagrams, isotonic recalibration, choosing decision thresholds on a validation set by F1, Youden's J, or misclassification cost
 - **Imbalanced Classification**: Choosing PR-AUC over accuracy and ROC-AUC, class weighting, SMOTE oversampling on the training split only
 - **Support Vector Machines**: Maximum-margin classification, the kernel trick, RBF vs. linear kernels, joint C/gamma tuning via cross-validated grid search
