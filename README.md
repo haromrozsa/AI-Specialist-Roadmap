@@ -54,7 +54,7 @@ This repository serves as both a **learning project** and a **professional portf
 | **NLP** | Hugging Face Transformers, Sentiment Analysis, Text Generation |
 | **Transformer Internals** | Scaled Dot-Product Attention, Q/K/V Projections, Causal Masking, Multi-Head Attention, Positional Encoding Motivation |
 | **Generative AI** | LLMs, Prompt Engineering, Model Fine-tuning |
-| **Computer Vision** | Object Detection, YOLO, Image Processing, Batch Inference |
+| **Computer Vision** | Object Detection, YOLO, Image Processing, Batch Inference, Transfer Learning with a Frozen ImageNet Backbone (MobileNetV2) |
 | **Frameworks** | PyTorch, TensorFlow, Keras, scikit-learn |
 | **MLOps** | Model Deployment, Pipeline Development, Performance Optimization, CI/CD for ML |
 | **Cloud ML** | AWS SageMaker Pipelines, AWS Lambda, S3, CloudWatch, ML Infrastructure, Model Registry |
@@ -91,6 +91,12 @@ This repository serves as both a **learning project** and a **professional portf
 - **Docker** - Containerization and multi-service orchestration
 
 ## 🛠️ Projects & Implementations
+
+### Transfer Learning — Frozen MobileNetV2 vs. a CNN from Scratch
+- One PyTorch script and one figure. Same 2,000 CIFAR-10 training images, same 10 epochs: a small CNN trained from scratch vs. ImageNet-pretrained MobileNetV2 with the backbone frozen and only a new 10-class head trained
+- **Transfer roughly doubles test accuracy: 0.380 → 0.775**, while training fewer parameters (12,810 vs. 56,970). It reaches 0.71 validation accuracy after a single epoch
+- **The bottleneck moves**: the scratch CNN underfits (train and validation stay close, still climbing at epoch 10); the transfer head overfits (train 0.94 vs. validation 0.74)
+- **Freezing in PyTorch takes two steps**: `requires_grad = False` for the weights, plus keeping the backbone in `eval()` mode so BatchNorm doesn't overwrite its ImageNet statistics
 
 ### Attention from Scratch — Q/K/V, Scaling, Masking & Multi-Head
 - One numpy-only script and one figure building the core of a Transformer layer by hand on a toy 5-token sequence: Q/K/V projections, `softmax(Q Kᵀ / √d_k) V`, a causal mask and multi-head attention. No training, since the math is the point
@@ -396,7 +402,7 @@ This repository serves as both a **learning project** and a **professional portf
 - **Hugging Face Expertise**: Trainer API, AutoModel, AutoTokenizer, DataCollators
 - **LangChain Development**: Chain composition, prompt templates, LLM integration
 - **LangGraph Workflows**: Stateful graphs, conditional routing, multi-node orchestration
-- **Computer Vision**: Object detection with YOLO, image processing, batch inference, REST API serving
+- **Computer Vision**: Object detection with YOLO, image processing, batch inference, REST API serving, transfer learning from a frozen ImageNet backbone
 - **AI Agents**: ReAct pattern implementation, tool integration, autonomous reasoning loops
 - **Model Context Protocol (MCP)**: Building FastMCP servers and MCP clients, exposing ML models as tools over stdio, JSON-RPC handshake and tool discovery
 - **RAG Systems**: Document ingestion, embeddings, vector stores, retrieval-augmented generation, two-stage retrieval with cross-encoder reranking
