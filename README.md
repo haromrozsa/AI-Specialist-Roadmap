@@ -54,6 +54,7 @@ This repository serves as both a **learning project** and a **professional portf
 | **NLP** | Hugging Face Transformers, Sentiment Analysis, Text Generation |
 | **Transformer Internals** | Scaled Dot-Product Attention, Q/K/V Projections, Causal Masking, Multi-Head Attention, Positional Encoding Motivation |
 | **Generative AI** | LLMs, Prompt Engineering, Model Fine-tuning |
+| **Autoencoders** | Denoising Autoencoders, Bottleneck Embeddings, Reconstruction Error, Anomaly Detection, Threshold Selection on Normal Data |
 | **Computer Vision** | Object Detection, YOLO, Image Processing, Batch Inference, Transfer Learning with a Frozen ImageNet Backbone (MobileNetV2) |
 | **Frameworks** | PyTorch, TensorFlow, Keras, scikit-learn |
 | **MLOps** | Model Deployment, Pipeline Development, Performance Optimization, CI/CD for ML |
@@ -91,6 +92,12 @@ This repository serves as both a **learning project** and a **professional portf
 - **Docker** - Containerization and multi-service orchestration
 
 ## 🛠️ Projects & Implementations
+
+### Denoising Autoencoder & Anomaly Detection (MNIST)
+- One PyTorch script and two figures. A dense 784 → 32 → 784 autoencoder trained to rebuild clean MNIST digits from noisy ones (noise std 0.5), on every digit except 7
+- **Denoising works**: error vs. the clean image drops about 5×, from 0.1154 (noisy input) to 0.0221 (reconstruction)
+- **Anomaly detection on the held-out 7 barely works**: ROC-AUC 0.61. At a 5% false-alarm threshold (set on normal validation images only, measured 4.6% on test), only 8.0% of the 7s are caught
+- **Why**: the never-seen 7 is rebuilt *better* than the seen 2, 5 and 8. The model learned "strokes on black", not specific digits, and the error mostly tracks how much ink there is (1s are lowest at 0.0136)
 
 ### Transfer Learning — Frozen MobileNetV2 vs. a CNN from Scratch
 - One PyTorch script and one figure. Same 2,000 CIFAR-10 training images, same 10 epochs: a small CNN trained from scratch vs. ImageNet-pretrained MobileNetV2 with the backbone frozen and only a new 10-class head trained
@@ -390,6 +397,7 @@ This repository serves as both a **learning project** and a **professional portf
 - **Unsupervised Learning**: KMeans clustering, k selection via elbow and silhouette, cluster evaluation without labels
 - **Dimensionality Reduction**: PCA, explained-variance analysis, reconstruction quality vs. compression tradeoffs
 - **Model Development**: Building, training, and optimizing neural networks
+- **Autoencoders**: Denoising autoencoders, bottleneck embeddings, reconstruction-error anomaly scoring and its limits
 - **Model Fine-tuning**: Transfer learning, frozen base training, training from scratch
 - **Parameter-Efficient Fine-tuning**: LoRA adapters via PEFT, rank/alpha tuning, adapter merging and hot-swapping
 - **Model Export**: ONNX conversion for portable, framework-agnostic deployment
