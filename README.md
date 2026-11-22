@@ -55,7 +55,7 @@ This repository serves as both a **learning project** and a **professional portf
 | **Transformer Internals** | Scaled Dot-Product Attention, Q/K/V Projections, Causal Masking, Multi-Head Attention, Positional Encoding Motivation |
 | **Generative AI** | LLMs, Prompt Engineering, Model Fine-tuning |
 | **Autoencoders** | Denoising Autoencoders, Bottleneck Embeddings, Reconstruction Error, Anomaly Detection, Threshold Selection on Normal Data |
-| **Computer Vision** | Object Detection, YOLO, Image Processing, Batch Inference, Transfer Learning with a Frozen ImageNet Backbone (MobileNetV2) |
+| **Computer Vision** | Object Detection, Instance Segmentation (YOLOv8-seg), Mask Overlay, YOLO, Image Processing, Batch Inference, Transfer Learning with a Frozen ImageNet Backbone (MobileNetV2) |
 | **Frameworks** | PyTorch, TensorFlow, Keras, scikit-learn |
 | **MLOps** | Model Deployment, Pipeline Development, Performance Optimization, CI/CD for ML |
 | **Cloud ML** | AWS SageMaker Pipelines, AWS Lambda, S3, CloudWatch, ML Infrastructure, Model Registry |
@@ -92,6 +92,12 @@ This repository serves as both a **learning project** and a **professional portf
 - **Docker** - Containerization and multi-service orchestration
 
 ## 🛠️ Projects & Implementations
+
+### Instance Segmentation — YOLOv8-seg, Boxes vs. Masks
+- One script and one figure. A pretrained YOLOv8n-seg model on two sample photos, with each mask drawn by hand as a boolean array next to the boxes a detector would give. No training
+- **A box is roughly half background**: across 9 objects the mask fills 48% of its box on average (from 31% to 66%)
+- **Boxes overlap where objects don't**: two neighbouring people have box IoU 0.33 but mask IoU 0.01. A person standing in front of a bus is fully inside the bus box, yet the bus mask leaves him out (mask IoU 0.00)
+- **Mistakes in the detector carry over to the masks**: a 0.39-confidence "skateboard" (actually a shoe) gets a mask too
 
 ### Denoising Autoencoder & Anomaly Detection (MNIST)
 - One PyTorch script and two figures. A dense 784 → 32 → 784 autoencoder trained to rebuild clean MNIST digits from noisy ones (noise std 0.5), on every digit except 7
@@ -410,7 +416,7 @@ This repository serves as both a **learning project** and a **professional portf
 - **Hugging Face Expertise**: Trainer API, AutoModel, AutoTokenizer, DataCollators
 - **LangChain Development**: Chain composition, prompt templates, LLM integration
 - **LangGraph Workflows**: Stateful graphs, conditional routing, multi-node orchestration
-- **Computer Vision**: Object detection with YOLO, image processing, batch inference, REST API serving, transfer learning from a frozen ImageNet backbone
+- **Computer Vision**: Object detection with YOLO, instance segmentation with YOLOv8-seg, image processing, batch inference, REST API serving, transfer learning from a frozen ImageNet backbone
 - **AI Agents**: ReAct pattern implementation, tool integration, autonomous reasoning loops
 - **Model Context Protocol (MCP)**: Building FastMCP servers and MCP clients, exposing ML models as tools over stdio, JSON-RPC handshake and tool discovery
 - **RAG Systems**: Document ingestion, embeddings, vector stores, retrieval-augmented generation, two-stage retrieval with cross-encoder reranking
