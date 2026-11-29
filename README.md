@@ -53,7 +53,7 @@ This repository serves as both a **learning project** and a **professional portf
 | **Dimensionality Reduction** | PCA, Explained Variance, Scree Plots, Reconstruction from Components |
 | **NLP** | Hugging Face Transformers, Sentiment Analysis, Text Generation |
 | **Transformer Internals** | Scaled Dot-Product Attention, Q/K/V Projections, Causal Masking, Multi-Head Attention, Positional Encoding Motivation |
-| **Generative AI** | LLMs, Prompt Engineering, Model Fine-tuning |
+| **Generative AI** | LLMs, Prompt Engineering, Model Fine-tuning, GANs (Generator vs. Discriminator, Non-Saturating Loss) |
 | **Autoencoders** | Denoising Autoencoders, Bottleneck Embeddings, Reconstruction Error, Anomaly Detection, Threshold Selection on Normal Data |
 | **Computer Vision** | Object Detection, Instance Segmentation (YOLOv8-seg), Mask Overlay, YOLO, Image Processing, Batch Inference, Transfer Learning with a Frozen ImageNet Backbone (MobileNetV2) |
 | **Frameworks** | PyTorch, TensorFlow, Keras, scikit-learn |
@@ -92,6 +92,12 @@ This repository serves as both a **learning project** and a **professional portf
 - **Docker** - Containerization and multi-service orchestration
 
 ## 🛠️ Projects & Implementations
+
+### GAN Basics — Generator vs. Discriminator on MNIST
+- One PyTorch script and one figure. A dense generator (64-number noise → 28×28 image) and a dense discriminator trained against each other for 20 epochs. The same 8 noise vectors are rendered after epochs 1, 2, 5, 10 and 20
+- **The generator learns to draw digits without ever seeing one**: grey blobs at epoch 1, readable 8s, 9s, 4s and 6s by epoch 20. Its only training signal is the discriminator's gradient
+- **The loss is not a progress bar**: generator loss *rose* from 1.43 to 3.03 over the first 9 epochs while the samples clearly got better, because it is measured against a discriminator that is improving too
+- **Discriminator led, then the generator caught up**: D's average "real" score on fakes fell 0.43 → 0.17 by epoch 9, then climbed back to 0.32 by epoch 20 (equilibrium would be 0.5)
 
 ### Instance Segmentation — YOLOv8-seg, Boxes vs. Masks
 - One script and one figure. A pretrained YOLOv8n-seg model on two sample photos, with each mask drawn by hand as a boolean array next to the boxes a detector would give. No training
@@ -404,6 +410,7 @@ This repository serves as both a **learning project** and a **professional portf
 - **Dimensionality Reduction**: PCA, explained-variance analysis, reconstruction quality vs. compression tradeoffs
 - **Model Development**: Building, training, and optimizing neural networks
 - **Autoencoders**: Denoising autoencoders, bottleneck embeddings, reconstruction-error anomaly scoring and its limits
+- **GANs**: Adversarial training of a generator and discriminator, detaching fakes for the discriminator step, the non-saturating generator loss, reading D(real)/D(fake) instead of the loss curve
 - **Model Fine-tuning**: Transfer learning, frozen base training, training from scratch
 - **Parameter-Efficient Fine-tuning**: LoRA adapters via PEFT, rank/alpha tuning, adapter merging and hot-swapping
 - **Model Export**: ONNX conversion for portable, framework-agnostic deployment
