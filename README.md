@@ -67,7 +67,7 @@ This repository serves as both a **learning project** and a **professional portf
 | **AI in Java** | ONNX Runtime for Java, Spring Boot, JVM-based Inference, Lombok, SLF4J Logging, Calling an LLM from Spring Boot (Anthropic Java SDK) |
 | **Enterprise Java** | Spring Boot, Dependency Injection, Bean Validation, Actuator, Swagger/OpenAPI |
 | **Model Evaluation** | Precision, Recall, F1-Score, IoU, Ground Truth Annotations |
-| **Production APIs** | Pydantic Validation, Logging, Error Handling, Latency Measurement |
+| **Production APIs** | Pydantic Validation, Logging, Error Handling, Latency Measurement, Structured JSON from an LLM (Schema in Prompt, Validate, Repair Turn, 502 on Failure) |
 | **LLM Frameworks** | LangChain, Prompt Templates, Chain Composition |
 | **Graph Workflows** | Stateful Processing, Conditional Routing, Multi-Node Orchestration |
 | **AI Agents** | ReAct Pattern, Tool Usage, Autonomous Decision Making |
@@ -92,6 +92,13 @@ This repository serves as both a **learning project** and a **professional portf
 - **Docker** - Containerization and multi-service orchestration
 
 ## 🛠️ Projects & Implementations
+
+### Chat API with Structured JSON Responses
+- One FastAPI file. `POST /chat` takes the whole conversation and returns `{answer, intent, needs_human}`, checked against a Pydantic schema. A local Qwen2.5-0.5B-Instruct model on CPU, no API key
+- The schema goes into the system prompt and every LLM reply goes through `model_validate_json`. On failure the model sees its own output plus the errors and gets **one** more try. If that fails too, the endpoint returns **502**, never malformed JSON
+- **Measured on 6 chats**: 4 valid on the first try, 1 fixed by the repair turn, 1 rejected with 502
+- **Valid JSON is not schema-valid**: the rejected reply parsed fine but had `"intent": "joke"`. Only the `Literal` type caught it, and the repair turn did not fix it
+- **The history sets the format**: the only plain-text reply came in a multi-turn chat whose earlier assistant turn was plain text
 
 ### GAN Basics — Generator vs. Discriminator on MNIST
 - One PyTorch script and one figure. A dense generator (64-number noise → 28×28 image) and a dense discriminator trained against each other for 20 epochs. The same 8 noise vectors are rendered after epochs 1, 2, 5, 10 and 20
@@ -419,6 +426,7 @@ This repository serves as both a **learning project** and a **professional portf
 - **AI in Java**: ONNX Runtime for Java, JVM-based inference, pure-Java image preprocessing, LLM calls from Spring Boot via the Anthropic Java SDK
 - **Spring Boot Expertise**: Dependency injection, lifecycle management, REST controllers, Bean Validation
 - **Production APIs**: Pydantic validation (Python), Jakarta validation (Java), structured logging, error handling, latency monitoring
+- **Structured LLM Output**: Schema-in-prompt JSON replies, Pydantic validation of LLM output, a bounded repair retry, 502 instead of passing bad data on
 - **Framework Proficiency**: Hands-on experience with PyTorch, TensorFlow, and Hugging Face
 - **Hugging Face Expertise**: Trainer API, AutoModel, AutoTokenizer, DataCollators
 - **LangChain Development**: Chain composition, prompt templates, LLM integration
