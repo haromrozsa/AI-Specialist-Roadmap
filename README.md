@@ -73,7 +73,7 @@ This repository serves as both a **learning project** and a **professional portf
 | **AI Agents** | ReAct Pattern, Tool Usage, Autonomous Decision Making |
 | **Model Context Protocol** | MCP Servers, FastMCP, Tool Exposure, stdio Transport, MCP Clients |
 | **Vector Databases** | FAISS, Embeddings, Similarity Search |
-| **Retrieval Quality** | Two-Stage Retrieval, Cross-Encoder Reranking, Bi-Encoder vs. Cross-Encoder |
+| **Retrieval Quality** | Two-Stage Retrieval, Cross-Encoder Reranking, Bi-Encoder vs. Cross-Encoder, Hybrid Search (BM25 + Dense), Reciprocal Rank Fusion, Recall@k & MRR |
 | **Containerization** | Docker, Docker Compose, Multi-stage Builds, Container Orchestration |
 | **DevOps** | Health Checks, Volume Mounts, Environment Configuration, Service Networking |
 | **Serverless** | AWS Lambda, S3 Event Triggers, Lambda Layers, Cold Start Optimization |
@@ -92,6 +92,12 @@ This repository serves as both a **learning project** and a **professional portf
 - **Docker** - Containerization and multi-service orchestration
 
 ## 🛠️ Projects & Implementations
+
+### Hybrid Search — BM25 + Dense Embeddings, Fused with RRF
+- One script, no plots. A hand-written BM25 and `all-MiniLM-L6-v2` embeddings search a 15-document IT-helpdesk knowledge base. The two rankings are merged with Reciprocal Rank Fusion. The 10 queries are 5 keyword queries (error codes, model numbers) and 5 paraphrases
+- **Measured: hybrid was worse than dense alone.** Recall@3: BM25 0.60, dense 1.00, hybrid 0.80 (MRR 0.541 / 0.950 / 0.795). Equal-weight fusion mixed BM25's poor paraphrase rankings into a nearly perfect dense ranking
+- **BM25 found the one case dense got wrong**: for `0x80070005`, dense ranked the look-alike `0x80070057` doc first. Hybrid fixed it (2 → 1)
+- **BM25's paraphrase hits were accidents**: they came from words like `is` and `the`, and `won't boot up` matched the BitLocker doc through `boot`
 
 ### Chat API with Structured JSON Responses
 - One FastAPI file. `POST /chat` takes the whole conversation and returns `{answer, intent, needs_human}`, checked against a Pydantic schema. A local Qwen2.5-0.5B-Instruct model on CPU, no API key
@@ -434,7 +440,7 @@ This repository serves as both a **learning project** and a **professional portf
 - **Computer Vision**: Object detection with YOLO, instance segmentation with YOLOv8-seg, image processing, batch inference, REST API serving, transfer learning from a frozen ImageNet backbone
 - **AI Agents**: ReAct pattern implementation, tool integration, autonomous reasoning loops
 - **Model Context Protocol (MCP)**: Building FastMCP servers and MCP clients, exposing ML models as tools over stdio, JSON-RPC handshake and tool discovery
-- **RAG Systems**: Document ingestion, embeddings, vector stores, retrieval-augmented generation, two-stage retrieval with cross-encoder reranking
+- **RAG Systems**: Document ingestion, embeddings, vector stores, retrieval-augmented generation, two-stage retrieval with cross-encoder reranking, hybrid BM25 + dense search with Reciprocal Rank Fusion
 - **Vector Databases**: FAISS integration, similarity search, embedding persistence
 - **Generative AI**: NVIDIA-certified expertise in LLMs and generative models
 - **Cloud ML**: AWS-certified Machine Learning specialist (SageMaker, Lambda, S3, ML pipelines, deployment)
