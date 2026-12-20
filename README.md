@@ -72,7 +72,7 @@ This repository serves as both a **learning project** and a **professional portf
 | **Graph Workflows** | Stateful Processing, Conditional Routing, Multi-Node Orchestration |
 | **AI Agents** | ReAct Pattern, Tool Usage, Autonomous Decision Making |
 | **Model Context Protocol** | MCP Servers, FastMCP, Tool Exposure, stdio Transport, MCP Clients |
-| **Vector Databases** | FAISS, Embeddings, Similarity Search |
+| **Vector Databases** | FAISS, Qdrant (Embedded Mode), Embeddings, Similarity Search, On-Disk Persistence, Payload Filtering, Upsert by Id |
 | **Retrieval Quality** | Two-Stage Retrieval, Cross-Encoder Reranking, Bi-Encoder vs. Cross-Encoder, Hybrid Search (BM25 + Dense), Reciprocal Rank Fusion, Recall@k & MRR |
 | **Containerization** | Docker, Docker Compose, Multi-stage Builds, Container Orchestration |
 | **DevOps** | Health Checks, Volume Mounts, Environment Configuration, Service Networking |
@@ -92,6 +92,12 @@ This repository serves as both a **learning project** and a **professional portf
 - **Docker** - Containerization and multi-service orchestration
 
 ## 🛠️ Projects & Implementations
+
+### Vector Database with Persistence — Qdrant
+- One script, no plots. 12 helpdesk documents, embedded with `all-MiniLM-L6-v2`, are stored in Qdrant's embedded mode: a local folder, no server
+- **Persistence**: the second run finds the 12 documents on disk and embeds none of them again. An update made in run 1 is still there in run 2
+- **Filtering after the search lost the right answer**: for `I forgot my password` from a Linux user, the top 2 were the macOS and Windows docs, so filtering them in Python left nothing. The same filter inside the search returned the Linux doc first
+- **A filter doesn't make results relevant**: second place went to an unrelated Linux doc with a score of 0.131, so a minimum score is still needed
 
 ### Hybrid Search — BM25 + Dense Embeddings, Fused with RRF
 - One script, no plots. A hand-written BM25 and `all-MiniLM-L6-v2` embeddings search a 15-document IT-helpdesk knowledge base. The two rankings are merged with Reciprocal Rank Fusion. The 10 queries are 5 keyword queries (error codes, model numbers) and 5 paraphrases
@@ -441,7 +447,7 @@ This repository serves as both a **learning project** and a **professional portf
 - **AI Agents**: ReAct pattern implementation, tool integration, autonomous reasoning loops
 - **Model Context Protocol (MCP)**: Building FastMCP servers and MCP clients, exposing ML models as tools over stdio, JSON-RPC handshake and tool discovery
 - **RAG Systems**: Document ingestion, embeddings, vector stores, retrieval-augmented generation, two-stage retrieval with cross-encoder reranking, hybrid BM25 + dense search with Reciprocal Rank Fusion
-- **Vector Databases**: FAISS integration, similarity search, embedding persistence
+- **Vector Databases**: FAISS integration, similarity search, embedding persistence, Qdrant collections with payload filtering and upserts
 - **Generative AI**: NVIDIA-certified expertise in LLMs and generative models
 - **Cloud ML**: AWS-certified Machine Learning specialist (SageMaker, Lambda, S3, ML pipelines, deployment)
 - **SageMaker Pipelines**: Pipeline definition with steps, conditional logic, parameter configuration, Model Registry integration
